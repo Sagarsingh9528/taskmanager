@@ -2,7 +2,6 @@ import mongoose from "mongoose";
 import Task from "../models/task.js";
 
 
-// ✅ GET all tasks
 export const getTasks = async (req, res) => {
   try {
     const tasks = await Task.find().sort({ createdAt: -1 });
@@ -14,12 +13,11 @@ export const getTasks = async (req, res) => {
 };
 
 
-// ✅ CREATE task
 export const createTask = async (req, res) => {
   try {
-    console.log("BODY:", req.body); // debug
+    console.log("BODY:", req.body); 
 
-    const { title } = req.body || {}; // ✅ safe destructuring
+    const { title } = req.body || {}; 
 
     if (!title || title.trim() === "") {
       return res.status(400).json({ error: "Title is required" });
@@ -37,7 +35,7 @@ export const createTask = async (req, res) => {
 };
 
 
-// ✅ UPDATE task (SAFE + PARTIAL UPDATE)
+
 export const updateTask = async (req, res) => {
   try {
     const { id } = req.params;
@@ -45,21 +43,21 @@ export const updateTask = async (req, res) => {
     console.log("ID:", id);
     console.log("BODY:", req.body);
 
-    // ✅ Validate ID
+    
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ error: "Invalid task ID" });
     }
 
-    // ✅ Check task exists
+    
     const existingTask = await Task.findById(id);
     if (!existingTask) {
       return res.status(404).json({ error: "Task not found" });
     }
 
-    // ✅ Direct update (MOST RELIABLE)
+   
     const updatedTask = await Task.findByIdAndUpdate(
       id,
-      req.body,   // 🔥 directly use body
+      req.body,  
       { new: true }
     );
     console.log("Updated Task:", updatedTask);
@@ -73,12 +71,12 @@ export const updateTask = async (req, res) => {
 };
 
 
-// ✅ DELETE task
+
 export const deleteTask = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // ✅ Validate ID (extra safe)
+    
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ error: "Invalid task ID" });
     }
