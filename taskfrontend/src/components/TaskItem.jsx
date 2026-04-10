@@ -3,7 +3,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
     <div className="flex justify-between items-center bg-gray-50 p-3 mb-3 rounded shadow">
       
       <div
-        onClick={() => onToggle(task._id, task.completed)} // ✅ FIX
+        onClick={() => onToggle(task._id, task.completed)} 
         className="flex items-center gap-2 cursor-pointer"
       >
         <input
@@ -17,7 +17,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
       </div>
 
       <button
-        onClick={() => onDelete(task._id)} // ✅ FIX
+        onClick={() => onDelete(task._id)}
         className="text-red-500"
       >
         Delete

@@ -12,7 +12,7 @@ import AddTask from "./components/AddTask";
 function App() {
   const [tasks, setTasks] = useState([]);
 
-  // ✅ Fetch tasks from backend
+  
   const fetchTasks = async () => {
     const data = await getTasks();
     setTasks(data);
@@ -22,13 +22,13 @@ function App() {
     fetchTasks();
   }, []);
 
-  // ➕ Add task
+  
   const handleAdd = async (title) => {
     const newTask = await createTask(title);
     setTasks((prev) => [newTask, ...prev]);
   };
 
-  // ✅ Toggle complete
+  
   const handleToggle = async (id, currentStatus) => {
     const updated = await updateTask(id, {
       completed: !currentStatus,
@@ -39,7 +39,7 @@ function App() {
     );
   };
 
-  // ❌ Delete
+  
   const handleDelete = async (id) => {
     await deleteTask(id);
     setTasks((prev) => prev.filter((t) => t._id !== id));
