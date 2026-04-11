@@ -1,22 +1,22 @@
-# 📝 Task Manager App (Full Stack + Docker)
+# Task Manager App (Full Stack + Docker)
 
 A full-stack Task Manager application built using **React, Node.js, Express, MongoDB**, and containerized using **Docker**.
 
 ---
 
-## 🚀 Features
+## Features
 
-- ✅ Create Task
-- 📋 View Tasks
-- ✏️ Update Task (mark complete/incomplete)
-- ❌ Delete Task
-- 📊 Task completion counter
-- ⚡ Real-time UI updates
-- 🐳 Docker support (frontend + backend + database)
+- Create Task
+- View Tasks
+- Update Task (mark complete/incomplete)
+- Delete Task
+- Task completion counter
+- Real-time UI updates
+- Docker support (frontend + backend + database)
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - React (JavaScript)
@@ -35,4 +35,4 @@ A full-stack Task Manager application built using **React, Node.js, Express, Mon
 
 ---
 
-## 📁 Project Structure
+## Project Structure
